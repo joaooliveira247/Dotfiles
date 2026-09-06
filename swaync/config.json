@@ -35,5 +35,24 @@
       "app-name": "Spotify"
     }
   },
-  "widgets": ["inhibitors", "title", "dnd", "notifications", "mpris"]
+  "widgets": [
+    "inhibitors",
+    "title",
+    "dnd",
+    "buttons-grid#nav",
+    "notifications",
+    "mpris"
+  ],
+  "widget-config": {
+    "buttons-grid#nav": {
+      "buttons-per-row": 1,
+      "actions": [
+        {
+          "label": "Fullscreen",
+          "type": "toggle",
+          "command": "$HOME/.config/swaync/scripts/windowFullscreen.sh $SWAYNC_TOGGLE_STATE"
+        }
+      ]
+    }
+  }
 }
