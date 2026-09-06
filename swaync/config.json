@@ -39,11 +39,42 @@
     "inhibitors",
     "title",
     "dnd",
+    "buttons-grid#power",
     "buttons-grid#nav",
     "notifications",
     "mpris"
   ],
   "widget-config": {
+    "buttons-grid#power": {
+      "buttons-per-row": 5,
+      "actions": [
+        {
+          "label": "",
+          "type": "normal",
+          "command": "hyprlock"
+        },
+        {
+          "label": "󰤄",
+          "type": "normal",
+          "command": "systemctl suspend"
+        },
+        {
+          "label": "󰗽",
+          "type": "normal",
+          "command": "hyprctl dispatch exit 0"
+        },
+        {
+          "label": "󰑐",
+          "type": "normal",
+          "command": "systemctl reboot"
+        },
+        {
+          "label": "⏻",
+          "type": "normal",
+          "command": "systemctl -i poweroff"
+        }
+      ]
+    },
     "buttons-grid#nav": {
       "buttons-per-row": 1,
       "actions": [
