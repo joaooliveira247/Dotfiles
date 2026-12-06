@@ -1,0 +1,7 @@
+# Quickshell ignore files
+
+*.qmlls.ini
+build/
+.cache/
+logs
+/quickshell/config.json
