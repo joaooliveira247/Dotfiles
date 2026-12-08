@@ -74,4 +74,10 @@ Singleton {
             }
         }
     }
+
+    Timer {
+        interval: 4000
+        running: true
+        onTriggered: sysinfoProc.running = true
+    }
 }
