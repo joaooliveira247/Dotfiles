@@ -50,14 +50,27 @@ Singleton {
 
         stdout: StdioCollector {
             onStreamFinished: {
-                let parser = JSON.parse(this.text);
+                const raw = this.text.trim();
+                if (!raw)
+                    return;
 
-                Object.assign(root.memory, parser.memory);
-                Object.assign(root.sys, parser.system);
-                Object.assign(root.cpu, parser.cpu);
-                Object.assign(root.disks, parser.disk);
-                Object.assign(root.profile, parser.profile);
-                console.log(JSON.stringify(root.disks));
+                const parser = JSON.parse(raw);
+
+                if (parser.memory) {
+                    root.memory = Object.assign({}, root.memory, parser.memory);
+                }
+                if (parser.system) {
+                    root.sys = Object.assign({}, root.sys, parser.system);
+                }
+                if (parser.cpu) {
+                    root.cpu = Object.assign({}, root.cpu, parser.cpu);
+                }
+                if (parser.disk) {
+                    root.disks = Array.isArray(parser.disk) ? parser.disk.slice() : root.disks;
+                }
+                if (parser.profile) {
+                    root.profile = Object.assign({}, root.profile, parser.profile);
+                }
             }
         }
     }
