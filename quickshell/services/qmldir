@@ -1,3 +1,4 @@
 singleton Time 1.0 Time.qml
 singleton Networking 1.0 Networking.qml
 singleton Sys 1.0 Sys.qml
+singleton Power 1.0 Power.qml
