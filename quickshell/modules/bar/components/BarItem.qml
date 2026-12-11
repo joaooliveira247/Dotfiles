@@ -1,12 +1,16 @@
 import QtQuick
+import Quickshell
 import QtQuick.Layouts
+import Quickshell.Widgets
 import qs.config
 
 Rectangle {
     id: root
 
     required property color bgColor
-    required property string text
+    property string text: ""
+    property string iconBefore: ""
+    property string iconAfter: ""
     property color textColor
     property int fontSize
 
@@ -20,7 +24,7 @@ Rectangle {
     property int leftMargin: 0
     property int rightMargin: 0
 
-    Layout.preferredWidth: textLabel.implicitWidth + horizontalPadding * 2
+    Layout.preferredWidth: contentLabel.implicitWidth + horizontalPadding * 2
 
     Layout.fillHeight: true
 
@@ -35,12 +39,35 @@ Rectangle {
     topRightRadius: roundTopRight ? Style.defaultRadius : 0
     bottomRightRadius: roundBottomRight ? Style.defaultRadius : 0
 
-    Text {
-        id: textLabel
-        anchors.centerIn: parent
-        font.pixelSize: root.fontSize > 0 ? root.fontSize : Style.fontSize
-        font.family: Style.fontFamily
-        color: root.textColor !== "" ? root.textColor : "black"
-        text: root.text
+    RowLayout {
+        id: contentLabel
+        spacing: 10
+        anchors.fill: parent
+        anchors.leftMargin: root.horizontalPadding
+        anchors.rightMargin: root.horizontalPadding
+        Text {
+            id: iconLabelBefore
+            font.family: Style.fontFamily
+            font.pixelSize: (root.fontSize > 0 ? root.fontSize : Style.fontSize) * 1.2
+            color: root.textColor !== "" ? root.textColor : "#161320"
+            text: root.iconBefore
+            visible: root.iconBefore.length > 0
+        }
+        Text {
+            id: textLabel
+            font.pixelSize: root.fontSize > 0 ? root.fontSize : Style.fontSize
+            font.family: Style.fontFamily
+            color: root.textColor !== "" ? root.textColor : "#161320"
+            text: root.text
+            visible: root.text.length > 0
+        }
+        Text {
+            id: iconLabelAfter
+            font.family: Style.fontFamily
+            font.pixelSize: (root.fontSize > 0 ? root.fontSize : Style.fontSize) * 1.2
+            text: root.iconAfter
+            color: root.textColor !== "" ? root.textColor : "#161320"
+            visible: root.iconAfter.length > 0
+        }
     }
 }
