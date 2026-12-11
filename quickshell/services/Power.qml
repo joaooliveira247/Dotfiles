@@ -39,15 +39,15 @@ Singleton {
 
     function batteryIcon(percentage: real): string {
         if (percentage <= 20) {
-            return " ";
+            return "";
         } else if (percentage > 20 && percentage <= 40) {
-            return " ";
+            return "";
         } else if (percentage > 40 && percentage <= 60) {
-            return " ";
+            return "";
         } else if (percentage > 60 && percentage <= 80) {
-            return " ";
+            return "";
         } else {
-            return " ";
+            return "";
         }
     }
 
