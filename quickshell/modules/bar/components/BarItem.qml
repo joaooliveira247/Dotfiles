@@ -8,11 +8,15 @@ Rectangle {
     id: root
 
     required property color bgColor
+
     property string text: ""
+    property color textColor: Style.fontColor
+    property int fontSize: Style.fontSize
+
     property string iconBefore: ""
+    property color iconBeforeColor: textColor
     property string iconAfter: ""
-    property color textColor
-    property int fontSize
+    property color iconAfterColor: textColor
 
     property int horizontalPadding: 10
 
@@ -48,25 +52,25 @@ Rectangle {
         Text {
             id: iconLabelBefore
             font.family: Style.fontFamily
-            font.pixelSize: (root.fontSize > 0 ? root.fontSize : Style.fontSize) * 1.2
-            color: root.textColor !== "" ? root.textColor : "#161320"
+            font.pixelSize: root.fontSize * 1.2
+            color: root.iconBeforeColor
             text: root.iconBefore
             visible: root.iconBefore.length > 0
         }
         Text {
             id: textLabel
-            font.pixelSize: root.fontSize > 0 ? root.fontSize : Style.fontSize
+            font.pixelSize: root.fontSize * 1.2
             font.family: Style.fontFamily
-            color: root.textColor !== "" ? root.textColor : "#161320"
+            color: root.textColor
             text: root.text
             visible: root.text.length > 0
         }
         Text {
             id: iconLabelAfter
             font.family: Style.fontFamily
-            font.pixelSize: (root.fontSize > 0 ? root.fontSize : Style.fontSize) * 1.2
+            font.pixelSize: root.fontSize * 1.2
             text: root.iconAfter
-            color: root.textColor !== "" ? root.textColor : "#161320"
+            color: root.iconBeforeColor
             visible: root.iconAfter.length > 0
         }
     }
