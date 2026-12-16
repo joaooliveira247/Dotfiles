@@ -4,3 +4,4 @@ singleton Sys 1.0 Sys.qml
 singleton Power 1.0 Power.qml
 singleton Hyprland 1.0 Hyprland.qml
 singleton Updates 1.0 Updates.qml
+singleton Audio 1.0 Audio.qml
