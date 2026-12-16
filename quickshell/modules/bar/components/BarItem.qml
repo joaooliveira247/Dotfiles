@@ -68,7 +68,7 @@ Rectangle {
             font.family: Style.fontFamily
             font.pixelSize: root.fontSize * 1.2
             text: root.iconAfter
-            color: root.iconBeforeColor
+            color: root.iconAfterColor
             visible: root.iconAfter.length > 0
         }
     }
