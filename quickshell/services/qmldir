@@ -2,3 +2,7 @@ singleton Time 1.0 Time.qml
 singleton Networking 1.0 Networking.qml
 singleton Sys 1.0 Sys.qml
 singleton Power 1.0 Power.qml
+singleton Hyprland 1.0 Hyprland.qml
+singleton Updates 1.0 Updates.qml
+singleton Audio 1.0 Audio.qml
+singleton IdleInhibitor 1.0 IdleInhibitor.qml

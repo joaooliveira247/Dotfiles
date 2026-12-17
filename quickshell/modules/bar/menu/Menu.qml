@@ -3,6 +3,12 @@ import Quickshell
 import qs.modules.bar.components
 
 BarItem {
+    text: "󰣇"
+    fontSize: 20
+    bgColor: "black"
+    textColor: "#1793d1"
+    roundTopLeft: true
+    roundBottomLeft: true
     MouseArea {
         anchors.fill: parent
 

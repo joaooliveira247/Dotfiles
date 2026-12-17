@@ -9,7 +9,9 @@ Singleton {
     }
     property string fontFamily: font.name
     property int fontSize: 14
-    property string fontColor: "#FAF8F6"
+    property color fontColor: "#161320"
+    
+    property color bgTransparentFontColor: "#FAF8F6"
     property int iconSize: 22
     property string bgColor: "#B8202D43"
     property int defaultRadius: 10
